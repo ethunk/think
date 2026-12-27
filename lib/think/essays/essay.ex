@@ -73,6 +73,18 @@ defmodule Think.Essays.Essay do
   end
 
   @doc """
+  Renders inline Markdown (e.g. `*On the Incarnation*`) for essay metadata fields.
+  """
+  @spec inline_html(String.t() | nil) :: String.t()
+  def inline_html(text), do: Think.Essays.Markdown.render_inline(text)
+
+  @doc """
+  Returns plain text stripped of inline Markdown for `<title>`, meta descriptions, and citations.
+  """
+  @spec plain_text(String.t() | nil) :: String.t()
+  def plain_text(text), do: Think.Essays.Markdown.strip_inline(text)
+
+  @doc """
   Generates a simple Chicago-style web citation for copying.
   """
   @spec citation_text(t(), module()) :: String.t()
@@ -80,6 +92,8 @@ defmodule Think.Essays.Essay do
     author = site.get(:author)
     site_name = site.get(:name)
     date_str = formatted_date(essay)
+    title = plain_text(essay.title)
+    subtitle = if essay.subtitle, do: ": #{plain_text(essay.subtitle)}", else: ""
 
     course_part =
       case course_label(essay) do
@@ -87,6 +101,6 @@ defmodule Think.Essays.Essay do
         label -> " Written for #{label}#{if essay.term, do: " (#{essay.term})", else: ""}."
       end
 
-    ~s(#{author}. "#{essay.title}#{if essay.subtitle, do: ": #{essay.subtitle}", else: ""}." #{site_name}, #{date_str}.#{course_part})
+    ~s(#{author}. "#{title}#{subtitle}." #{site_name}, #{date_str}.#{course_part})
   end
 end

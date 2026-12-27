@@ -74,6 +74,47 @@ defmodule Think.Essays.Markdown do
   end
 
   @doc """
+  Renders inline Markdown (such as `*italics*`, `**bold**`, and smart punctuation)
+  without wrapping the result in a `<p>` tag. Suitable for titles, subtitles, and abstracts.
+  """
+  @spec render_inline(String.t() | nil) :: String.t()
+  def render_inline(nil), do: ""
+
+  def render_inline(text) when is_binary(text) do
+    case Earmark.Parser.as_ast(String.trim(text), smartypants: true, gfm: true) do
+      {:ok, [{"p", _, children, _}], _} ->
+        Earmark.Transform.transform(children) |> String.trim()
+
+      {:ok, ast, _} ->
+        Earmark.Transform.transform(ast) |> String.trim()
+
+      _ ->
+        text
+    end
+  end
+
+  @doc """
+  Strips inline Markdown syntax and returns plain text for `<title>`, meta tags,
+  and copyable plain-text citations.
+  """
+  @spec strip_inline(String.t() | nil) :: String.t()
+  def strip_inline(nil), do: ""
+
+  def strip_inline(text) when is_binary(text) do
+    case Earmark.Parser.as_ast(String.trim(text), smartypants: true, gfm: true) do
+      {:ok, ast, _} ->
+        ast
+        |> extract_text()
+        |> String.replace(~r/\s+([.,;:!?])/u, "\\1")
+        |> String.replace(~r/\s+/u, " ")
+        |> String.trim()
+
+      _ ->
+        text
+    end
+  end
+
+  @doc """
   Converts heading or arbitrary text into a URL-safe anchor slug.
   """
   @spec slugify(String.t()) :: String.t()

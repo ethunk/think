@@ -104,7 +104,7 @@ defmodule ThinkWeb.AboutLive do
                 navigate={~p"/essays/#{essay.slug}"}
                 class="font-editorial text-lg text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
               >
-                {essay.title}
+                {raw(Essay.inline_html(essay.title))}
               </.link>
               <span class="shrink-0 font-mono-meta text-xs text-[var(--ink-subtle)]">
                 {Essay.formatted_date(essay)}

@@ -71,4 +71,11 @@ defmodule Think.Essays.MarkdownTest do
     # 1 (Argument) + 5 (One two three four five.) = 6
     assert parsed.word_count == 6
   end
+
+  test "renders and strips inline Markdown for essay titles and abstracts" do
+    raw = "Review/Description: Athanasius, *On the Incarnation*"
+
+    assert Markdown.render_inline(raw) == "Review/Description: Athanasius, <em>On the Incarnation</em>"
+    assert Markdown.strip_inline(raw) == "Review/Description: Athanasius, On the Incarnation"
+  end
 end

@@ -28,8 +28,8 @@ defmodule ThinkWeb.EssayLive do
          |> assign(:older_essay, older)
          |> assign(:newer_essay, newer)
          |> assign(:citation, Essay.citation_text(essay))
-         |> assign(:page_title, essay.title)
-         |> assign(:page_description, essay.abstract || essay.subtitle)
+         |> assign(:page_title, Essay.plain_text(essay.title))
+         |> assign(:page_description, Essay.plain_text(essay.abstract || essay.subtitle))
          |> assign(:current_path, "/essays/#{slug}")}
     end
   end
@@ -76,12 +76,12 @@ defmodule ThinkWeb.EssayLive do
             </div>
 
             <h1 class="font-editorial text-3xl sm:text-[2.6rem] font-medium leading-[1.15] tracking-tight text-[var(--ink)]">
-              {@essay.title}
+              {raw(Essay.inline_html(@essay.title))}
             </h1>
 
             <%= if @essay.subtitle do %>
               <p class="mt-2.5 font-editorial italic text-xl sm:text-[1.35rem] leading-snug text-[var(--ink-muted)]">
-                {@essay.subtitle}
+                {raw(Essay.inline_html(@essay.subtitle))}
               </p>
             <% end %>
 
@@ -116,7 +116,7 @@ defmodule ThinkWeb.EssayLive do
                   Abstract
                 </p>
                 <p class="font-editorial text-[0.98rem] leading-relaxed text-[var(--ink-muted)]">
-                  {@essay.abstract}
+                  {raw(Essay.inline_html(@essay.abstract))}
                 </p>
               </div>
             <% end %>
@@ -196,7 +196,7 @@ defmodule ThinkWeb.EssayLive do
                       &larr; Earlier essay
                     </span>
                     <span class="mt-1 block font-editorial text-base text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors leading-snug">
-                      {@older_essay.title}
+                      {raw(Essay.inline_html(@older_essay.title))}
                     </span>
                   </.link>
                 <% end %>
@@ -209,7 +209,7 @@ defmodule ThinkWeb.EssayLive do
                       Later essay &rarr;
                     </span>
                     <span class="mt-1 block font-editorial text-base text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors leading-snug">
-                      {@newer_essay.title}
+                      {raw(Essay.inline_html(@newer_essay.title))}
                     </span>
                   </.link>
                 <% end %>

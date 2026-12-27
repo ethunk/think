@@ -181,19 +181,19 @@ defmodule ThinkWeb.HomeLive do
                     navigate={~p"/essays/#{essay.slug}"}
                     class="text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors"
                   >
-                    {essay.title}
+                    {raw(Essay.inline_html(essay.title))}
                   </.link>
                 </h2>
 
                 <%= if essay.subtitle do %>
                   <p class="mt-1 font-editorial italic text-base sm:text-lg text-[var(--ink-muted)] leading-snug">
-                    {essay.subtitle}
+                    {raw(Essay.inline_html(essay.subtitle))}
                   </p>
                 <% end %>
 
                 <%= if essay.abstract do %>
                   <p class="mt-3.5 text-[0.95rem] leading-relaxed text-[var(--ink-muted)] max-w-2xl">
-                    {essay.abstract}
+                    {raw(Essay.inline_html(essay.abstract))}
                   </p>
                 <% end %>
 
