@@ -1,0 +1,512 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+@import "phoenix-colocated/think/colocated.css";
+@source "../css";
+@source "../js";
+@source "../../lib/think_web";
+/* Required for Tailwind to automatically pick up changes in colocated CSS files in dev */
+@source "../../_build/dev/phoenix-colocated/think/*/";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons";
+
+/* daisyUI Tailwind Plugin. */
+@plugin "daisyui/packages/bundle/daisyui" {
+  themes: false;
+}
+
+/* Warm academic paper light theme */
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: #faf7f2;
+  --color-base-200: #f3eee5;
+  --color-base-300: #e2d9cb;
+  --color-base-content: #1f1b16;
+  --color-primary: #8b3a2b;
+  --color-primary-content: #faf7f2;
+  --color-secondary: #625a50;
+  --color-secondary-content: #faf7f2;
+  --color-accent: #8b3a2b;
+  --color-accent-content: #faf7f2;
+  --color-neutral: #3a332b;
+  --color-neutral-content: #faf7f2;
+  --color-info: #42647a;
+  --color-info-content: #faf7f2;
+  --color-success: #3e6b54;
+  --color-success-content: #faf7f2;
+  --color-warning: #9c6b27;
+  --color-warning-content: #faf7f2;
+  --color-error: #9c2f2f;
+  --color-error-content: #faf7f2;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.375rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Candlelit warm dark reading theme */
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: #171512;
+  --color-base-200: #201d18;
+  --color-base-300: #302b24;
+  --color-base-content: #ede6da;
+  --color-primary: #d4826b;
+  --color-primary-content: #171512;
+  --color-secondary: #a39a8c;
+  --color-secondary-content: #171512;
+  --color-accent: #d4826b;
+  --color-accent-content: #171512;
+  --color-neutral: #342f27;
+  --color-neutral-content: #ede6da;
+  --color-info: #7ea3bd;
+  --color-info-content: #171512;
+  --color-success: #79aa90;
+  --color-success-content: #171512;
+  --color-warning: #d4a35d;
+  --color-warning-content: #171512;
+  --color-error: #d87a7a;
+  --color-error-content: #171512;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.375rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Add variants based on LiveView classes */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+/* Use the data attribute for dark mode */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Make LiveView wrapper divs transparent for layout */
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+/* ==========================================================================
+   Editorial Journal Design Tokens
+   ========================================================================== */
+
+:root {
+  --bg-paper: #faf7f2;
+  --bg-surface: #f3eee5;
+  --ink: #1f1b16;
+  --ink-muted: #625a50;
+  --ink-subtle: #857b6e;
+  --rule: #e2d9cb;
+  --accent: #8b3a2b;
+  --accent-hover: #6f2b1f;
+  --accent-soft: #f2e4de;
+  --highlight-bg: #f6e7c8;
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="dark"] {
+  --bg-paper: #171512;
+  --bg-surface: #201d18;
+  --ink: #ede6da;
+  --ink-muted: #a9a092;
+  --ink-subtle: #7f776b;
+  --rule: #302b24;
+  --accent: #d4826b;
+  --accent-hover: #e29984;
+  --accent-soft: #2e221e;
+  --highlight-bg: #3b301c;
+}
+
+html {
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   Long-form Academic Essay Typography
+   ========================================================================== */
+
+.essay-prose {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.78;
+  color: var(--ink);
+  max-width: 66ch;
+  font-optical-sizing: auto;
+  hanging-punctuation: first allow-end last;
+}
+
+.essay-prose > p:first-of-type {
+  font-size: 1.16rem;
+}
+
+.essay-prose p {
+  margin-top: 0;
+  margin-bottom: 1.25em;
+  text-wrap: pretty;
+}
+
+.essay-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 2rem;
+}
+
+.essay-prose h3 {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-top: 1.9rem;
+  margin-bottom: 0.65rem;
+  scroll-margin-top: 2rem;
+}
+
+.essay-prose h4 {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.essay-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.essay-prose a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent-hover);
+}
+
+.essay-prose blockquote {
+  margin: 1.9rem 0;
+  padding: 0.25rem 0 0.25rem 1.4rem;
+  border-left: 2px solid var(--accent);
+  font-style: italic;
+  color: var(--ink-muted);
+  font-size: 1.07rem;
+  line-height: 1.72;
+}
+
+.essay-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.essay-prose ul,
+.essay-prose ol {
+  margin: 1.15rem 0 1.4rem;
+  padding-left: 1.5rem;
+}
+
+.essay-prose ul {
+  list-style-type: disc;
+}
+
+.essay-prose ol {
+  list-style-type: decimal;
+}
+
+.essay-prose li {
+  margin-bottom: 0.55rem;
+  padding-left: 0.25rem;
+}
+
+.essay-prose li::marker {
+  color: var(--ink-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.85em;
+}
+
+.essay-prose hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem auto;
+  width: 35%;
+}
+
+.essay-prose strong {
+  font-weight: 600;
+}
+
+.essay-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--rule);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+.essay-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.essay-prose pre code {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.essay-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 0.96rem;
+}
+
+.essay-prose th,
+.essay-prose td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.essay-prose th {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Works Cited / Bibliography (Authentic Academic Hanging Indents)
+   ========================================================================== */
+
+.essay-prose .works-cited {
+  margin-top: 2.75rem;
+}
+
+.essay-prose .works-cited-entries p {
+  padding-left: 2.25rem;
+  text-indent: -2.25rem;
+  margin-bottom: 0.95rem;
+  font-size: 1rem;
+  line-height: 1.62;
+  overflow-wrap: break-word;
+}
+
+.essay-prose .works-cited-entries ul,
+.essay-prose .works-cited-entries ol {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0;
+}
+
+.essay-prose .works-cited-entries li {
+  padding-left: 2.25rem;
+  text-indent: -2.25rem;
+  margin-bottom: 0.95rem;
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+/* ==========================================================================
+   Footnotes & Interactive Notes Section
+   ========================================================================== */
+
+.essay-prose sup {
+  line-height: 0;
+}
+
+.essay-prose a.footnote {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  text-decoration: none;
+  padding: 0.08em 0.34em;
+  border-radius: 3px;
+  margin-left: 0.12em;
+  vertical-align: super;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.essay-prose a.footnote:hover,
+.essay-prose a.footnote:focus-visible {
+  background-color: var(--accent);
+  color: var(--bg-paper);
+  outline: none;
+}
+
+.essay-prose .footnotes {
+  margin-top: 2.75rem;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+}
+
+.essay-prose .footnotes ol {
+  padding-left: 1.65rem;
+  margin-top: 0.75rem;
+}
+
+.essay-prose .footnotes li {
+  padding: 0.35rem 0.5rem;
+  margin-bottom: 0.45rem;
+  border-radius: 4px;
+  scroll-margin-top: 2.5rem;
+  transition: background-color 600ms ease;
+}
+
+.essay-prose .footnotes li:target,
+.essay-prose .footnotes li.footnote-highlight {
+  background-color: var(--highlight-bg);
+  color: var(--ink);
+}
+
+.essay-prose .footnotes li p {
+  display: inline;
+  margin-bottom: 0;
+}
+
+.essay-prose a.reversefootnote {
+  font-family: var(--font-sans);
+  font-size: 0.8em;
+  margin-left: 0.4em;
+  text-decoration: none;
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+.essay-prose a.reversefootnote:hover {
+  opacity: 1;
+}
+
+/* Inline floating footnote preview tooltip */
+.footnote-popover {
+  position: fixed;
+  z-index: 60;
+  max-width: min(26rem, calc(100vw - 2rem));
+  background-color: var(--bg-surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  box-shadow: 0 12px 32px -12px rgba(20, 16, 12, 0.28);
+  pointer-events: auto;
+  animation: popoverFade 140ms ease-out;
+}
+
+.footnote-popover-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.footnote-popover a.reversefootnote {
+  display: none;
+}
+
+@keyframes popoverFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reading progress hairline */
+.reading-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 50;
+  background: transparent;
+  pointer-events: none;
+}
+
+.reading-progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: var(--accent);
+  transition: width 60ms linear;
+}
