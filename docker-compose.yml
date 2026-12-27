@@ -1,0 +1,38 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "4000:4000"
+    volumes:
+      - .:/app
+      - deps:/app/deps
+      - build:/app/_build
+      - mix_cache:/root/.mix
+      - hex_cache:/root/.hex
+    environment:
+      - MIX_ENV=dev
+      - PORT=4000
+    command: sh -c "mix deps.get && mix assets.setup && mix phx.server"
+
+  prod:
+    profiles: ["prod"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      - MIX_ENV=prod
+      - PHX_SERVER=true
+      - PORT=4000
+      - PHX_HOST=${PHX_HOST:-localhost}
+      - SECRET_KEY_BASE=${SECRET_KEY_BASE:-dev_only_replace_with_mix_phx_gen_secret_in_production_minimum_64_bytes}
+    restart: unless-stopped
+
+volumes:
+  deps:
+  build:
+  mix_cache:
+  hex_cache:

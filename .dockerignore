@@ -1,0 +1,34 @@
+# Version control
+.git
+.jj
+.gitignore
+
+# Build artifacts & dependencies
+_build/
+deps/
+*.tar
+*.ez
+/erl_crash.dump
+
+# Local env files & secrets
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Docs & raw Word documents (only converted priv/essays/*.md are needed at runtime)
+drafts/
+*.docx
+*.md
+!priv/essays/*.md
+
+# Logs & temp
+tmp/
+log/
+cover/
