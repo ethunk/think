@@ -21,8 +21,7 @@ defmodule Think.Essays.Essay do
     word_count: 0,
     reading_time: 1,
     has_footnotes: false,
-    has_works_cited: false,
-    draft: false
+    has_works_cited: false
   ]
 
   @type toc_item :: %{id: String.t(), text: String.t(), level: 2 | 3}
@@ -44,8 +43,7 @@ defmodule Think.Essays.Essay do
           word_count: non_neg_integer(),
           reading_time: pos_integer(),
           has_footnotes: boolean(),
-          has_works_cited: boolean(),
-          draft: boolean()
+          has_works_cited: boolean()
         }
 
   @doc """

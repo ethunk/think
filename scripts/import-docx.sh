@@ -92,7 +92,6 @@ date: ${TODAY}
 citation_style: "Chicago"
 tags: []
 abstract: ""
-draft: true
 ---
 
 EOF
@@ -110,5 +109,4 @@ echo "Done! Created: priv/essays/${SLUG}.md"
 echo ""
 echo "Next steps:"
 echo "  1. Open priv/essays/${SLUG}.md and fill in title, course_code, course, term, tags, and abstract."
-echo "  2. Preview it locally at http://localhost:4000/essays/${SLUG} (drafts show automatically in dev)."
-echo "  3. Set 'draft: false' when you are ready to publish it."
+echo "  2. Preview it locally at http://localhost:4000/essays/${SLUG}."

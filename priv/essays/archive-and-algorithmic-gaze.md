@@ -11,7 +11,6 @@ tags:
   - epistemology
   - historiography
 abstract: "An examination of how automated indexing and probabilistic search reshape historical provenance, arguing that digital archives do not merely accelerate retrieval but actively reorganize what counts as legible evidence."
-draft: false
 ---
 
 *Note: This is a sample essay included to demonstrate footnotes, Table of Contents navigation, blockquotes, and Works Cited hanging indents. Replace or remove it once you import your own `.docx` papers.*

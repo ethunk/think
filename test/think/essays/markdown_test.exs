@@ -75,7 +75,9 @@ defmodule Think.Essays.MarkdownTest do
   test "renders and strips inline Markdown for essay titles and abstracts" do
     raw = "Review/Description: Athanasius, *On the Incarnation*"
 
-    assert Markdown.render_inline(raw) == "Review/Description: Athanasius, <em>On the Incarnation</em>"
+    assert Markdown.render_inline(raw) ==
+             "Review/Description: Athanasius, <em>On the Incarnation</em>"
+
     assert Markdown.strip_inline(raw) == "Review/Description: Athanasius, On the Incarnation"
   end
 end

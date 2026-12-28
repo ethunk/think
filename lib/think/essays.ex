@@ -25,14 +25,11 @@ defmodule Think.Essays do
   end
 
   @doc """
-  Returns all published essays (and drafts when `include_drafts: true`), sorted newest first.
+  Returns all essays, sorted newest first.
   """
   @spec list_essays(keyword()) :: [Essay.t()]
   def list_essays(opts \\ []) do
-    include_drafts = Keyword.get(opts, :include_drafts, show_drafts_by_default?())
-
     all_essays()
-    |> maybe_filter_drafts(include_drafts)
     |> apply_filter(:course, opts[:course])
     |> apply_filter(:term, opts[:term])
     |> apply_filter(:tag, opts[:tag])
@@ -42,13 +39,9 @@ defmodule Think.Essays do
   @doc """
   Fetches a single essay by slug.
   """
-  @spec get_essay(String.t(), keyword()) :: Essay.t() | nil
-  def get_essay(slug, opts \\ []) when is_binary(slug) do
-    include_drafts = Keyword.get(opts, :include_drafts, show_drafts_by_default?())
-
-    all_essays()
-    |> maybe_filter_drafts(include_drafts)
-    |> Enum.find(&(&1.slug == slug))
+  @spec get_essay(String.t()) :: Essay.t() | nil
+  def get_essay(slug) when is_binary(slug) do
+    Enum.find(all_essays(), &(&1.slug == slug))
   end
 
   @doc """
@@ -223,7 +216,6 @@ defmodule Think.Essays do
       abstract: blank_to_nil(Map.get(meta, "abstract")),
       citation_style: blank_to_nil(Map.get(meta, "citation_style")),
       tags: normalize_tags(Map.get(meta, "tags")),
-      draft: Map.get(meta, "draft", false) == true,
       body_html: parsed.html,
       toc: parsed.toc,
       word_count: parsed.word_count,
@@ -307,9 +299,6 @@ defmodule Think.Essays do
   # Filtering helpers
   # ---------------------------------------------------------------------------
 
-  defp maybe_filter_drafts(essays, true), do: essays
-  defp maybe_filter_drafts(essays, false), do: Enum.reject(essays, & &1.draft)
-
   defp apply_filter(essays, _key, nil), do: essays
   defp apply_filter(essays, _key, ""), do: essays
 
@@ -369,9 +358,5 @@ defmodule Think.Essays do
 
   defp reload_on_request? do
     Application.get_env(:think, :reload_essays, false)
-  end
-
-  defp show_drafts_by_default? do
-    Application.get_env(:think, :show_drafts, false)
   end
 end

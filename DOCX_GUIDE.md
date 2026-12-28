@@ -19,7 +19,7 @@ You do **not** need to install Pandoc locally if you already have Docker — the
    ```
 
 2. This creates `priv/essays/<slug>.md` with:
-   - Ready-to-edit YAML frontmatter (`draft: true` by default so you can proofread first)
+   - Ready-to-edit YAML frontmatter
    - All Word **footnotes** converted to Markdown footnotes (`[^1]` and `[^1]: ...`)
    - Headings, *italics*, **bold**, blockquotes, and links preserved
    - `Works Cited`, `Bibliography`, or `References` normalized to `## Works Cited` (automatically styled with classic **hanging indents** on the site!)
@@ -40,11 +40,10 @@ You do **not** need to install Pandoc locally if you already have Docker — the
      - epistemology
      - historiography
    abstract: "A concise 1–2 sentence overview displayed on the archive page."
-   draft: false
    ---
    ```
 
-4. Preview locally (`docker compose up` -> `http://localhost:4000`). Drafts appear with a **Draft** badge in development and are automatically hidden in production until you change `draft: false`.
+4. Preview locally (`docker compose up` -> `http://localhost:4000`).
 
 ## Formatting Tips
 

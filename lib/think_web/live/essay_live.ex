@@ -68,11 +68,6 @@ defmodule ThinkWeb.EssayLive do
                 <span aria-hidden="true">·</span>
                 <span>{@essay.citation_style}</span>
               <% end %>
-              <%= if @essay.draft do %>
-                <span class="px-2 py-0.5 rounded text-[10px] uppercase tracking-wider bg-[var(--accent-soft)] text-[var(--accent)] font-medium">
-                  Draft
-                </span>
-              <% end %>
             </div>
 
             <h1 class="font-editorial text-3xl sm:text-[2.6rem] font-medium leading-[1.15] tracking-tight text-[var(--ink)]">

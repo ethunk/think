@@ -46,8 +46,7 @@ config :think, ThinkWeb.Endpoint,
 # Enable dev routes for dashboard and mailbox
 config :think,
   dev_routes: true,
-  reload_essays: true,
-  show_drafts: true
+  reload_essays: true
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"

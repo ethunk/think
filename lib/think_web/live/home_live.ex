@@ -169,11 +169,6 @@ defmodule ThinkWeb.HomeLive do
                     <span aria-hidden="true">·</span>
                     <span class="text-[var(--ink-muted)]">{Essay.course_label(essay)}</span>
                   <% end %>
-                  <%= if essay.draft do %>
-                    <span class="ml-1 px-2 py-0.5 rounded text-[10px] uppercase tracking-wider bg-[var(--accent-soft)] text-[var(--accent)] font-medium">
-                      Draft
-                    </span>
-                  <% end %>
                 </div>
 
                 <h2 class="font-editorial text-2xl sm:text-[1.75rem] font-medium leading-snug tracking-tight">

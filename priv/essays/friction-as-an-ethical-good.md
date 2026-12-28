@@ -11,7 +11,6 @@ tags:
   - technology
   - epistemology
 abstract: "Drawing on Hannah Arendt's distinction between labor, work, and action, this paper argues that deliberate cognitive and civic friction is not a design flaw to be engineered away, but a condition of reflective moral judgment."
-draft: false
 ---
 
 *Note: This is a sample essay included to demonstrate footnotes, Table of Contents navigation, blockquotes, and Works Cited hanging indents. Replace or remove it once you import your own `.docx` papers.*

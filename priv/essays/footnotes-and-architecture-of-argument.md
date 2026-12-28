@@ -11,7 +11,6 @@ tags:
   - archives
   - historiography
 abstract: "Traces the visual genealogy of the scholarly footnote across print and web formats, suggesting that effective digital essays preserve the dual-voice rhythm of marginalia rather than burying citations out of sight."
-draft: false
 ---
 
 *Note: This is a sample essay included to demonstrate footnotes, Table of Contents navigation, blockquotes, and Works Cited hanging indents. Replace or remove it once you import your own `.docx` papers.*

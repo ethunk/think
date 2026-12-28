@@ -8,7 +8,6 @@ date: 2026-11-09
 citation_style: "Turabian"
 tags: [Church-Fathers, Patristics, Theology]
 abstract: "Examines St. Athanasius's *On the Incarnation* within its fourth-century historical and theological setting, including the transition from Diocletian persecution to Constantinian toleration and the Arian controversy. Summarizes Athanasius's core arguments—the divine dilemmas of death and ignorance, the necessity of Christ's bodily resurrection, and his apologetics to Jews and Gentiles—and reflects on their enduring significance for Christian anthropology and soteriology."
-draft: false
 ---
 
 ## Historical and Theological Context
