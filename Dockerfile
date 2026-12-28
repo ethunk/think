@@ -28,13 +28,22 @@ RUN mkdir config
 COPY config/config.exs config/${MIX_ENV}.exs config/
 RUN mix deps.compile
 
+# Download standalone Tailwind binary via curl to avoid OTP :httpc TLS chain quirks
+# on GitHub releases, and run assets.setup before copying essays for better caching.
+ARG TARGETARCH
+RUN TAILWIND_ARCH=$([ "$TARGETARCH" = "arm64" ] && echo "arm64" || echo "x64") && \
+    mkdir -p _build && \
+    curl -fsSL "https://github.com/tailwindlabs/tailwindcss/releases/download/v4.3.3/tailwindcss-linux-${TAILWIND_ARCH}" \
+      -o "_build/tailwind-linux-${TAILWIND_ARCH}-4.3.3" && \
+    chmod +x "_build/tailwind-linux-${TAILWIND_ARCH}-4.3.3" && \
+    mix assets.setup
+
 # Copy application source, essays, and static assets
 COPY priv priv
 COPY lib lib
 COPY assets assets
 
-# Build and minify assets (esbuild + tailwind standalone binaries)
-RUN mix assets.setup
+# Build and minify assets
 RUN mix compile
 RUN mix assets.deploy
 
