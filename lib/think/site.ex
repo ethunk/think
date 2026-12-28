@@ -9,27 +9,20 @@ defmodule Think.Site do
   @config %{
     name: "Marginalia",
     tagline: "Graduate essays, seminar papers, and working notes.",
-    author: "Your Name",
-    program: "M.A. Candidate in Graduate Studies",
-    institution: "Your University",
-    location: "Your City",
-    email: "you@example.edu",
-    bio: """
-    This is an archive of long-form essays and seminar papers written during my graduate coursework.
-    Each piece is preserved alongside its original footnotes, working bibliography, and course context.
-    """,
+    author: "Eric Hunkler",
+    program: "M.A. Candidate in Science and Religion",
+    institution: "Biola University",
+    location: "Colorado",
+    email: "<first_name>.<last_name>@biola.edu",
+    bio: "Engineer by training, coder by learning, servant at heart.",
     research_interests: [
-      "Intellectual History",
-      "Philosophy of Technology",
-      "Media Theory",
-      "Critical Epistemology"
+      "Apologetics",
+      "Philosophy",
+      "Church History",
+      "Theology"
     ],
-    links: [
-      %{label: "Email", url: "mailto:you@example.edu"},
-      %{label: "Curriculum Vitae", url: "#"},
-      %{label: "ORCID", url: "#"}
-    ],
-    copyright_holder: "Your Name"
+    links: [],
+    copyright_holder: "Eric Hunkler"
   }
 
   def get(key), do: Map.fetch!(@config, key)

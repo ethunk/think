@@ -40,15 +40,26 @@ defmodule ThinkWeb.AboutLive do
           {@site.bio}
         </p>
 
-        <div class="mt-6 flex flex-wrap gap-5 text-sm">
-          <a
-            :for={link <- @site.links}
-            href={link.url}
-            class="text-[var(--accent)] underline underline-offset-4 decoration-[var(--rule)] hover:decoration-[var(--accent)] transition-colors"
-          >
-            {link.label}
-          </a>
-        </div>
+        <%= if @site.email do %>
+          <p class="mt-6 text-sm text-[var(--ink-muted)]">
+            <span class="font-mono-meta text-[11px] uppercase tracking-[0.12em] text-[var(--ink-subtle)] mr-2">
+              Email
+            </span>
+            <span class="font-mono-meta text-xs text-[var(--ink)]">{@site.email}</span>
+          </p>
+        <% end %>
+
+        <%= if @site.links != [] do %>
+          <div class="mt-5 flex flex-wrap gap-5 text-sm">
+            <a
+              :for={link <- @site.links}
+              href={link.url}
+              class="text-[var(--accent)] underline underline-offset-4 decoration-[var(--rule)] hover:decoration-[var(--accent)] transition-colors"
+            >
+              {link.label}
+            </a>
+          </div>
+        <% end %>
       </section>
 
       <%= if @site.research_interests != [] do %>
