@@ -6,18 +6,18 @@ defmodule ThinkWeb.SiteLiveTest do
     {:ok, view, html} = live(conn, ~p"/")
 
     assert html =~ "Marginalia"
-    assert html =~ "The Archive and the Algorithmic Gaze"
-    assert html =~ "Friction as an Ethical Good"
+    assert html =~ "Agrippa’s Trilemma and Moderate Foundationalism"
+    assert html =~ "Against Augustine’s View of Original Sin"
 
-    # Filter to ethics topic — should show Arendt essay, hide Archive essay
+    # Filter to foundationalism topic — should show Epistemology essay, hide Original Sin essay
     html =
       view
-      |> element("section[aria-label='Filter essays by topic'] button", "ethics")
+      |> element("section[aria-label='Filter essays by topic'] button", "foundationalism")
       |> render_click()
 
-    assert_patch(view, ~p"/?topic=ethics")
-    assert html =~ "Friction as an Ethical Good"
-    refute html =~ "The Archive and the Algorithmic Gaze"
+    assert_patch(view, ~p"/?topic=foundationalism")
+    assert html =~ "Agrippa’s Trilemma and Moderate Foundationalism"
+    refute html =~ "Against Augustine’s View of Original Sin"
 
     # Clicking All restores full archive
     html =
@@ -26,20 +26,20 @@ defmodule ThinkWeb.SiteLiveTest do
       |> render_click()
 
     assert_patch(view, ~p"/")
-    assert html =~ "The Archive and the Algorithmic Gaze"
+    assert html =~ "Against Augustine’s View of Original Sin"
   end
 
-  test "renders essay reading view with TOC, footnotes, Works Cited, and citation card", %{
+  test "renders essay reading view with TOC, footnotes, Bibliography, and citation card", %{
     conn: conn
   } do
-    {:ok, _view, html} = live(conn, ~p"/essays/archive-and-algorithmic-gaze")
+    {:ok, _view, html} = live(conn, ~p"/essays/epistemology-research-paper")
 
-    assert html =~ "The Archive and the Algorithmic Gaze"
+    assert html =~ "Agrippa’s Trilemma and Moderate Foundationalism"
     assert html =~ "On this page"
     assert html =~ "works-cited"
     assert html =~ "footnotes"
     assert html =~ "Cite this essay"
-    assert html =~ "Stoler"
+    assert html =~ "Alston"
   end
 
   test "renders about page with topics and archive", %{conn: conn} do

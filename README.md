@@ -26,8 +26,6 @@ All essays live in `priv/essays/*.md`. To convert an existing Word document (pre
 
 See [`DOCX_GUIDE.md`](DOCX_GUIDE.md) for full details and formatting tips. The script uses local `pandoc` if installed, or automatically falls back to Docker (`pandoc/core`).
 
-Three sample essays are included in `priv/essays/` so you can preview footnotes, Table of Contents navigation, and Works Cited formatting right away.
-
 ## Running Tests
 
 ```bash
