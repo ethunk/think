@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .bg { fill: #faf7f2; }
+    .mark-stroke { stroke: #8b3a2b; }
+    .mark-fill { fill: #8b3a2b; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #171512; }
+      .mark-stroke { stroke: #d4826b; }
+      .mark-fill { fill: #d4826b; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14" />
+  <path
+    class="mark-stroke"
+    d="M15 30 C15 17.5 22.5 11.5 32 6 C41.5 11.5 49 17.5 49 30"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    class="mark-stroke"
+    d="M15 30 H9 V51 H25.5 Q29.5 51 32 54 Q34.5 51 38.5 51 H55 V30 H49"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    class="mark-stroke"
+    d="M15 30 Q24.5 30 32 37.5 Q39.5 30 49 30 V46.5 Q39.5 46.5 32 52.5 Q24.5 46.5 15 46.5 Z"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    class="mark-stroke"
+    d="M32 37.5 V52.5"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  <path
+    class="mark-fill"
+    d="M32 12 L33.6 18.6 L40.4 20 L33.6 21.4 L32 31 L30.4 21.4 L23.6 20 L30.4 18.6 Z"
+  />
+  <path
+    class="mark-stroke"
+    d="M27.4 15.4 L29.2 17.2 M36.6 15.4 L34.8 17.2 M27.4 24.6 L29.2 22.8 M36.6 24.6 L34.8 22.8"
+    stroke-width="1.9"
+    stroke-linecap="round"
+  />
+</svg>

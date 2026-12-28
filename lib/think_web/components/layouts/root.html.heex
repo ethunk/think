@@ -10,9 +10,11 @@
     />
     <.live_title
       default={Think.Site.get(:name)}
-      suffix={" — #{Think.Site.get(:name)}"}
+      suffix={if assigns[:page_title], do: " — #{Think.Site.get(:name)}", else: ""}
       phx-no-format
     >{assigns[:page_title]}</.live_title>
+
+    <link rel="icon" type="image/svg+xml" href={~p"/images/favicon.svg"} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

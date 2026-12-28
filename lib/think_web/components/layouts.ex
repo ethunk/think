@@ -24,13 +24,16 @@ defmodule ThinkWeb.Layouts do
         ]}>
           <.link
             navigate={~p"/"}
-            class="group flex items-baseline gap-2.5 text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
+            class="group flex items-center gap-2.5 text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
           >
-            <span class="font-editorial text-xl font-medium tracking-tight">
-              {@site.name}
-            </span>
-            <span class="hidden sm:inline text-xs tracking-wide text-[var(--ink-subtle)]">
-              {@site.author}
+            <.brand_mark class="size-7 text-[var(--accent)] shrink-0 transition-transform duration-200 group-hover:scale-105" />
+            <span class="flex items-baseline gap-2.5">
+              <span class="font-editorial text-xl font-medium tracking-tight">
+                {@site.name}
+              </span>
+              <span class="hidden sm:inline text-xs tracking-wide text-[var(--ink-subtle)]">
+                {@site.author}
+              </span>
             </span>
           </.link>
 
@@ -135,6 +138,57 @@ defmodule ThinkWeb.Layouts do
         <.icon name="hero-arrow-path" class="ml-1 size-3 motion-safe:animate-spin" />
       </.flash>
     </div>
+    """
+  end
+
+  @doc """
+  Editorial brand mark: open book rising into a pointed arch with a subtle cross-star.
+  Inherits color via `currentColor` so it adapts cleanly to light and dark themes.
+  """
+  attr :class, :string, default: "size-7"
+
+  def brand_mark(assigns) do
+    ~H"""
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 64 64"
+      fill="none"
+      class={@class}
+      aria-hidden="true"
+    >
+      <path
+        d="M15 30 C15 17.5 22.5 11.5 32 6 C41.5 11.5 49 17.5 49 30"
+        stroke="currentColor"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M15 30 H9 V51 H25.5 Q29.5 51 32 54 Q34.5 51 38.5 51 H55 V30 H49"
+        stroke="currentColor"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M15 30 Q24.5 30 32 37.5 Q39.5 30 49 30 V46.5 Q39.5 46.5 32 52.5 Q24.5 46.5 15 46.5 Z"
+        stroke="currentColor"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path d="M32 37.5 V52.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+      <path
+        d="M32 12 L33.6 18.6 L40.4 20 L33.6 21.4 L32 31 L30.4 21.4 L23.6 20 L30.4 18.6 Z"
+        fill="currentColor"
+      />
+      <path
+        d="M27.4 15.4 L29.2 17.2 M36.6 15.4 L34.8 17.2 M27.4 24.6 L29.2 22.8 M36.6 24.6 L34.8 22.8"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+      />
+    </svg>
     """
   end
 
